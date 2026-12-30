@@ -1,0 +1,253 @@
+% =====================================================================
+%  Another Earth
+%  Front matter: half-title, title page, copyright, notice, dedication,
+%  epigraph, contents, lists, the note on the claim, how to read.
+% =====================================================================
+
+% ---- Half-title ---------------------------------------------------------
+\pagestyle{plain}
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.15in}
+{\sffamily\fontsize{22}{26}\selectfont\color{txt}\bookTitle\par}
+\vspace{10pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{txtdim}\bookSubtitle\par}
+\vfill
+{\sffamily\small\color{txtdim}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}\bookImprint\par}
+\clearpage
+
+% ---- Title page ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.62in}
+{\sffamily\fontsize{34}{38}\selectfont\bfseries\color{txt}\raggedright
+\hyphenpenalty=10000\exhyphenpenalty=10000\bookTitle\par}
+\vspace{12pt}
+{\sffamily\fontsize{12}{16}\selectfont\color{accent}\bookSubtitle\par}
+\vspace{22pt}
+\noindent{\color{accent}\rule{\textwidth}{1.8pt}}\par
+\vspace{18pt}
+{\sffamily\large\color{txt}\bookAuthor\par}
+\vspace{12pt}
+{\sffamily\color{txtdim}\bookImprint, publisher\par}
+\vspace{4pt}
+{\sffamily\color{txtdim}\bookEdition\par}
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Facts current as of \bookFactsDate.\par}
+\vfill
+\clearpage
+
+% ---- Copyright page -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{txt}\bookTitle}\par
+\noindent{\sffamily\small\color{txtdim}\bookSubtitle}\par
+\vspace{10pt}
+\noindent\rule{\textwidth}{0.4pt}\par
+\vspace{10pt}
+{\footnotesize
+\noindent{\color{txtdim}
+Copyright \textcopyright\ \bookCopyright\ \bookAuthor. All rights reserved.\par}
+\vspace{5pt}
+\noindent{\color{txtdim}
+\bookImprint, publisher.\par}
+\vspace{3pt}
+\noindent{\color{txtdim}
+Edition: \bookEdition.\par}
+\vspace{6pt}
+\noindent{\color{txtdim}
+Subject headings: Interstellar travel; Habitable planets; Extinction (Biology);
+Human ecology; Long-term future; Technology --- Social aspects; Astrobiology.\par}
+\vspace{6pt}
+\noindent{\color{txtdim}
+Licence. This work is published under the Apache License, Version 2.0. The complete
+licence text is available at apache.org/licenses/LICENSE-2.0 and is included in the
+source repository. The book may be copied, modified and redistributed, including
+for commercial purposes, provided that this notice and the attribution required by
+the licence are retained.\par}
+\vspace{6pt}
+\noindent{\color{txtdim}
+DOI: \bookDOI.\par}
+\vspace{6pt}
+\noindent{\color{txtdim}
+ISBN: 978-1-0000-0000-0 (placeholder; to be assigned on publication).\par}
+\vspace{6pt}
+\noindent{\color{txtdim}
+Sources. The papers, datasets and public records this book quotes, the research
+ledger that records each source and the date it was read, and the scripts that
+compute the figures and produce this edition are published together at\par}
+\vspace{2pt}
+\noindent{\footnotesize\texttt{\bookRepository}}\par
+\vspace{6pt}
+\noindent{\color{txtdim}
+Attribution. The measurements, models and proposals this book quotes are other
+people's; each is named with its author, its journal or publisher, and the date it
+appeared. Where a number appears it is that source's number. Where the book
+computes a figure of its own, from published numbers, it says so and shows the
+arithmetic. Where the book argues against a source, it says that too.\par}
+\vspace{6pt}
+\noindent{\color{txtdim}
+Disclaimer. This book is an argument about the remote future, built from published
+science. It is not an engineering design, not a mission proposal, and not advice to
+any funder or agency. Several of the sources it leans on are concept studies
+labelled as such, and the book says which. Nothing in it should be read as a
+statement about events after the date printed above.\par}
+\vspace{6pt}
+\noindent{\color{txtdim}
+Facts current as of \bookFactsDate.\par}
+\vspace{6pt}
+\noindent{\color{accent}\rule{\textwidth}{0.4pt}}\par
+}
+\vspace{8pt}
+\clearpage
+
+% ---- Public content notice ----------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\begin{notice}{What this book is}
+The Earth has an expiry date. The Sun is brightening as it ages, and independent
+lines of published work put the end of a habitable climate, and of the oxygenated
+atmosphere, roughly one to two billion years from now. That date is the subject of
+this book. Everything else in it follows from taking the date seriously.
+
+The book sets out the date, puts the alternatives to leaving Earth on one scale, and
+asks in what sense interstellar travel is the only path that survives the comparison.
+It quotes the sceptics who say the journey cannot be made and the engineers who say
+it is not available this century, and it gives its reasons for disagreeing with them
+about what the question is.
+\end{notice}
+\clearpage
+
+% ---- Dedication ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.6in}
+{\sffamily\large\color{txtdim}
+For whoever keeps the records,\par}
+\vspace{6pt}
+{\sffamily\large\color{txtdim}
+whatever becomes of the rest of us.\par}
+\clearpage
+
+% ---- Epigraph ------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.25in}
+{\sffamily\itshape\fontsize{12}{17}\selectfont\color{txtdim}
+``To get to Proxima Centauri in, say, 50 years, a spacecraft will need to move at
+25\,000 km/s, or 8.5\% the speed of light (0.085 c), around 1500 times faster
+than Voyager 1.''\par}
+\vspace{14pt}
+{\sffamily\small\color{txtdim}
+--- Coryn A. L. Bailer-Jones, \emph{The Physics of Interstellar Travel}
+(Cambridge University Press, 2026).\par}
+\vfill
+\clearpage
+
+% ---- Contents -----------------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+% ---- List of figures ----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoffigures
+\clearpage
+
+% ---- List of tables -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoftables
+\clearpage
+
+% ---- The note on the claim -----------------------------------------------
+\chapter*{The Claim, and What It Does Not Say}
+\addcontentsline{toc}{chapter}{The Claim, and What It Does Not Say}
+\markboth{The Claim}{The Claim}
+\vspace*{4pt}
+
+This book defends a sentence that its title states: that interstellar travel is the
+only path to human survival. A sentence that strong is worth distrusting, so the
+opening of the book is the wrong place to defend it and the right place to say
+exactly what it means and what it does not.
+
+It does not say that leaving the Earth is urgent. It is the opposite of urgent. The
+end of a habitable climate is roughly one to two billion years away, and the end of
+the Sun is later still. No reader of this book, no grandchild of a reader, and no
+institution that exists today will be present for any of it. The claim is about a
+horizon so distant that the only way to test it is by argument, which is what the
+book does.
+
+It does not say that interstellar travel will be easy, or that it is available this
+century. The most careful recent survey of the engineering, Ed Regis's \emph{Starbound}
+(2025), concludes that we remain bound to our own star for the indefinite future, and
+the book reports that conclusion without softening it. A crewed crossing is not a
+project anyone can schedule today. The argument is about what has to be true over a
+billion years, not about what can be launched in the 2030s.
+
+It does not say that everything else is worthless. A sunshade at the inner Lagrange
+point, an engineered migration of the Earth's orbit, a programme of planetary
+safeguards, a stellar engine and the survival of intelligence in machines are all
+serious proposals, with papers and numbers attached. The book sets them out at their
+strongest and then measures them against one thing: how long their plan can run,
+and what it would take for it to keep running.
+
+What the claim does say is narrower and harder to dismiss. Every alternative to
+interstellar travel converts the risk of an ending into the risk of a commitment. It
+survives only as long as one civilisation, on one planet, keeps one machine working.
+Interstellar travel is the only option whose horizon is not closed by the Sun's own
+schedule. That is the sense in which the rest of the book uses the word ``only'', and
+the last chapter states the conditions under which the claim would fail.
+
+\textbf{A note on dates.} Every factual claim in this book carries the date of the
+source that made it, and the facts are current as of \bookFactsDate. Where a number
+comes from a paper, the paper is named in the notes at the end. Where the book has
+computed a number, the arithmetic is shown. Where no reliable source could be found
+for something the argument would like to use, the book says that it could not find
+one, and the gap is left visible.
+\clearpage
+
+% ---- How to read this book ----------------------------------------------
+\chapter*{How to Read This Book}
+\addcontentsline{toc}{chapter}{How to Read This Book}
+\markboth{How to Read This Book}{How to Read This Book}
+
+The book has five parts and two appendices. It runs from the one fact nobody disputes
+to the one claim that is contested, and it keeps every counter-argument inside the
+argument rather than in a footnote.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The five parts and what each of them does.}
+\label{tab:parts}
+\begin{tabularx}{\textwidth}{@{}P{0.78in} Y{1}@{}}
+\toprule
+PART & WHAT IT DOES \\
+\midrule
+\hyphenpenalty=10000 I & Establishes the date: how the Sun brightens, when the climate and the air end, what a definition of survival has to specify. \\
+\hyphenpenalty=10000 II & Puts the alternatives on trial: the sunshade, the moving Earth, the planetary safeguards, the stellar engine and the machines. \\
+\hyphenpenalty=10000 III & States the path: the distance, the ships, the crossing, and the arrival. \\
+\hyphenpenalty=10000 IV & Takes the objections: the sceptics, the climate objection, and the problem of persistence. \\
+\hyphenpenalty=10000 V & Says what ``only'' means, and what would show that it is wrong. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A reader who wants the verdict first should read Chapter~\ref{ch:whatonly} and then
+Chapter~\ref{ch:definition}. A reader who wants the numbers should read Chapter~\ref{ch:brightening}
+and Appendix~\ref{app:numbers}. A reader who suspects the book of advocacy should
+read Chapter~\ref{ch:sceptics} first, where the case against is put in its own terms.
+
+\textbf{Conventions.} A Gyr is a billion years and a Myr a million. Speeds in
+interstellar travel are usually quoted as a fraction of the speed of light, $c$;
+0.085$c$ is 25\,500 km/s. Temperatures are in kelvin. The word ``biosphere'' means
+the whole community of living things; ``civilisation'' means the organised, technical
+capacity of a society; and ``species'' means the biological lineage. The book uses all
+three and does not treat them as interchangeable, for the reason set out in
+Chapter~\ref{ch:definition}.
+\clearpage

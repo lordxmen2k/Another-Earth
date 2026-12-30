@@ -1,0 +1,41 @@
+% =====================================================================
+%  BODY
+%  The \part{} command lives in the first chapter file of each part.
+% =====================================================================
+
+\clearpage
+\pagenumbering{arabic}
+\makeatletter\@mainmattertrue\makeatother
+\pagestyle{fancy}
+
+%% Part I --- The clock
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+
+%% Part II --- The alternatives on trial
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+
+%% Part III --- The only path
+\input{chapters/ch10}
+\input{chapters/ch11}
+\input{chapters/ch12}
+\input{chapters/ch13}
+
+%% Part IV --- The objections
+\input{chapters/ch14}
+\input{chapters/ch15}
+\input{chapters/ch16}
+
+%% Part V --- The verdict
+\input{chapters/ch17}
+
+%% Appendices
+\appendix
+\input{appendices/appa}
+\input{appendices/appb}

@@ -1,0 +1,84 @@
+% =====================================================================
+%  Front cover — Another Earth
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  Vertical positions are measured in inches from the foot of the page.
+%  The plate beneath is a blueprint: the Sun and the Earth's orbit at the
+%  left, a second star at the right, the crossing in amber between them.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ground}{HTML}{0C2135}
+
+% ---- Standing identity, shared with the book and the back cover --------
+\input{identity.tex}
+\definecolor{ink}{HTML}{EAF2F8}
+\definecolor{inkdim}{HTML}{A8C0D4}
+\definecolor{accent}{HTML}{E0A458}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  % ---- the plate, full bleed ---------------------------------------------
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.png}};
+
+  % ---- the eyebrow ---------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent,text width=4.6in,align=left] at ([xshift=0.62in,yshift=8.62in]current page.south west)
+    {\fontsize{7.4}{8.8}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=22}\MakeUppercase{The long-term case for leaving}};
+
+  % ---- the title -----------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=8.10in]current page.south west)
+    {\fontsize{30}{33}\selectfont\sffamily\bfseries ANOTHER EARTH};
+
+  \fill[accent] ([xshift=0.62in,yshift=7.92in]current page.south west)
+         rectangle ([xshift=2.60in,yshift=7.935in]current page.south west);
+
+  % ---- the promise ----------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=ink,text width=4.10in,align=left] at ([xshift=0.62in,yshift=7.34in]current page.south west)
+    {\fontsize{11.4}{14.6}\selectfont\sffamily
+     Why interstellar travel is the only path to human survival.};
+
+  % ---- the date line --------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=6.88in]current page.south west)
+    {\fontsize{6.8}{8.6}\selectfont\ttfamily\addfontfeatures{LetterSpace=8}
+     FACTS CURRENT AS OF 30 DECEMBER 2026 / DOI 10.5281/zenodo.25803204};
+
+  % ---- credits --------------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=ink,text width=4.6in,align=left] at ([xshift=0.62in,yshift=3.20in]current page.south west)
+    {\fontsize{12.4}{14.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+
+  \fill[accent] ([xshift=0.62in,yshift=2.98in]current page.south west)
+         rectangle ([xshift=1.20in,yshift=2.995in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=3.9in,align=left] at ([xshift=0.62in,yshift=2.28in]current page.south west)
+    {\fontsize{8.4}{11.6}\selectfont\sffamily
+     \bookImprint\\
+     \bookEdition\\
+     Licensed under the \bookLicense\\
+     DOI \bookDOI};
+\end{tikzpicture}
+\null
+\end{document}
