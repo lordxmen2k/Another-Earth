@@ -36,9 +36,16 @@ climate objection and the persistence problem in their own terms.
 - **Appendices.** A: the numbers, with the arithmetic. B: a note on sources,
   and where they disagree.
 
-Seventeen chapters in five parts, two appendices, three computed figures and
-three tables. 31 sources, each dated, in the book's Notes and References and in
-`research/source_ledger.md`.
+Seventeen chapters in five parts, two appendices, three computed figures, three
+tables and ten photographic plates: the road to Proxima Centauri on the front,
+a wild coast and a night lake on the covers, a photograph opening each of the
+five parts, and three mounted plates inside the book. 31 sources, each dated,
+in the book's Notes and References and in `research/source_ledger.md`.
+
+It is set like a star atlas rather than a monograph: dark ink-blue pages, cream
+text, a low-sun gold accent, every part opening on a full-bleed photograph, and
+a chart of the road on the frontispiece. The dedication reads: *A gift for the
+future generations, who will get us there.*
 
 ## The numbers
 
@@ -77,7 +84,7 @@ the gate's checklist, is in `BUILD_NOTES.md`.
 | Path | What it is |
 |---|---|
 | `source/` | The manuscript, the appendices, the preamble, the identity file and the cover typography |
-| `figures/` | Every figure (computed), and the two cover plates |
+| `figures/` | Every figure (computed), the ten photographic plates, and the cover plates |
 | `build/` | Figure, cover, index and verification scripts |
 | `research/` | Source ledger, research log, corrections, cover draw |
 | `output/` | The built book |

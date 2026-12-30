@@ -23,26 +23,30 @@
       "seed": 1554166840,
       "index": 2,
       "style": "blueprint",
-      "used": true,
-      "reason": "First and only draw for this book, taken from the fixed fourteen-item house pool with the book's own title as seed material. The draw landed on blueprint, a flat 2D style, and was used."
+      "used": false,
+      "reason": "First draw, used for the first edition cover of this book: a flat drafting plate, system chart on the front and sail elevation on the back. Superseded at the owner's request for a photorealistic cover."
+    },
+    {
+      "draw": 2,
+      "seed_material": "Another Earth photographic plate",
+      "seed": 1646094100,
+      "index": 0,
+      "style": "watercolour",
+      "used": false,
+      "reason": "Second draw, taken under the owner's request for a photorealistic cover, natural in tone, a roadmap to the stars in the manner of the old atlases. The draw landed in the pool, but photographic realism is not one of the fourteen pool styles, so the plate was directed to the brief instead of drawn, and this draw is recorded unused."
     }
   ],
-  "plate": {
-    "style_interpretation": "Blueprint: a deep Prussian ground, a ruling grid in two weights, white drafting ink, one amber line for the thing being argued, cyan for the second system and the beam, a drawing frame with scale ticks on both long sides. Flat 2D, orthogonal projection, no shading of any solid.",
-    "draw_order": [
-      "Prussian ground",
-      "ruling grid, minor and major",
-      "the Sun and the Earth's orbit, the second star and its planet",
-      "the crossing as a dashed amber arc with progress marks",
-      "dimension lines and the distance scale",
-      "reference crosshair",
-      "drawing frame with scale ticks",
-      "baked legibility scrim"
-    ],
-    "front": "System chart: the Sun and the Earth's orbit at the left, a second star and its planet at the right, the crossing between them in amber, a distance scale under the chart.",
-    "back": "Sail elevation: the beam arriving from the left, the sail square under it in lattice with a centreline and payload, dimensions across and down, a foot-rule beneath.",
-    "flat_2d_compliance": "No spine, no binding, no page edges, no perspective tilt, no 3D object. The plate is a flat field at 300 DPI, full bleed, with no white border and no watermark or service identifier in any corner.",
-    "aspect": "2:3 portrait"
+  "directed_plate": {
+    "instruction": "The cover needs to be photorealistic; natural in tone, a roadmap to the stars that emotes yearning for discovery, like an old atlas full of pictures.",
+    "plate": {
+      "front": "A wild coast at the last light of day, the sea in deep teal and gold, a low sun on the horizon and the sky above deepening to stars; a luminous arc rises from the sunset to a bright star, with a small sail riding on it and a faint beam trail.",
+      "back": "A still mountain lake at night under concentric star trails wheeling around a red star; a thin beam leaves the far shore skyward; the lake mirrors the whole sky."
+    },
+    "method": "Directed image generation to the owner's brief; the photographs are placed in figures/ as plate_front.jpg and plate_back.jpg and the cover typography, the legibility scrim and the caption card are vector work over them, so the photograph is never re-drawn.",
+    "flat_and_full_bleed": "2:3 portrait, full bleed, no spine, no page edges, no perspective, no watermark.",
+    "front_and_back_different": true
   },
-  "redraws": []
+  "redraws": [
+    1
+  ]
 }

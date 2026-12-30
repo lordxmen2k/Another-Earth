@@ -6,8 +6,12 @@ Another Earth: Why Interstellar Travel Is the Only Path to Human Survival
 
 ## Edition
 
-2026 First Edition. Seventeen chapters in five parts, two appendices, three
-computed figures and three tables.
+2026 First Edition, illustrated. Seventeen chapters in five parts, two
+appendices, three computed figures, three tables, ten photographic plates (two
+covers, a frontispiece chart, a photograph opening each part, and three mounted
+plates inside), set as a star atlas: dark ink-blue pages, cream text, a
+low-sun gold accent. The dedication reads: A gift for the future generations,
+who will get us there.
 
 ## Description
 
@@ -45,4 +49,4 @@ Apache License 2.0
 31 public sources, each dated and recorded with the date it was read in
 `research/source_ledger.md`, which carries the same 31 in the same order as the
 book's Notes and References. Facts current as of 30 December 2026, 12:00 UTC.
-Extent: 104 numbered pages, 23,638 words.
+Extent: 109 numbered pages, 23,927 words.

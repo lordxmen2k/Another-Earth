@@ -34,6 +34,52 @@ DOI are stated once and cannot drift apart.
 The DOI appears in the identity file, the copyright page, the colophon, the
 front cover, the back cover, the README and the Zenodo metadata.
 
+## Plates, palette and the atlas turn
+
+The book is set as a star atlas. Three mechanisms carry that:
+
+- **The palette** in `source/preamble.tex`: deep ink-blue ground (`dbg`), cream
+  text (`txt`), a low-sun gold accent (`accent`), warm dim text. The figures in
+  `build/make_figures.py` use the same eight colours, so a chart and the page it
+  sits on are the same ink.
+- **Part plates.** `\partimage` is set in the chapter file immediately before
+  `\part`; `\partplate` puts the photograph behind the part page as a TikZ
+  overlay node scaled to the page height and centred — the page crops the sides
+  rather than stretching the photograph — and draws the legibility scrim as
+  sixty vector bands anchored to the page. A part with no `\partimage` falls
+  back to the hairline grid.
+- **Mounted plates.** `\platepage{height}{file}{label}{caption}` sets a plate on
+  its own leaf: the image, a hairline, the plate number and the caption. Three
+  are used: the frontispiece chart (Plate I, before the title page), the
+  crossing triptych (Plate II, end of Chapter 12) and the Earth at dawn
+  (Plate III, end of Chapter 15). Height 0pt sets the plate to the measure.
+
+### The cover, second edition
+
+The first edition cover was draw 1 from the house pool (blueprint), a flat
+drafting plate. The owner then asked for a photorealistic cover, natural in
+tone, a roadmap to the stars in the manner of the old atlases. Photographic
+realism is not one of the fourteen pool styles, so the plate was **directed**
+to that brief instead of drawn: `figures/plate_front.jpg` (a wild coast at the
+last light, a luminous arc rising from the sunset to a bright star with a small
+sail on it) and `figures/plate_back.jpg` (a night lake under wheeling star
+trails, a thin beam leaving the far shore). Draw 2 is recorded unused, with the
+reason, in `research/cover_draw.json`. `build/make_cover_art.py` no longer
+draws anything: it checks the two plates are present and 2:3 portrait, and
+writes the record.
+
+The cover typography, the legibility scrims and the caption card on the back
+are vector work over the photograph. Two traps in that work, both hit:
+
+- **Scrim loops with `opacity` leak.** A `\foreach` that sets `opacity` on each
+  `\fill` leaves the last opacity in force, so every later node — the title,
+  the credits — is drawn nearly transparent. The loops are wrapped in
+  `\begingroup ... \endgroup`.
+- **Scrims must be anchored to the page.** A `\fill` given raw coordinates sits
+  in the tikzpicture's own origin, which is the text position, not the page
+  corner; the bands then clip into a black bar at the top edge. Every scrim
+  coordinate is written `([yshift=..in]current page.south west)`.
+
 ## Figures
 
 Three figures, each computed by `build/make_figures.py` and written as vector
