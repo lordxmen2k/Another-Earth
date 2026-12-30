@@ -1,0 +1,48 @@
+{
+  "pool_size": 14,
+  "pool": [
+    "watercolour",
+    "swiss",
+    "blueprint",
+    "holographic",
+    "vaporwave",
+    "minimalist geometric",
+    "retro sci-fi pulp",
+    "woodcut",
+    "isometric 3D",
+    "paper-cut layers",
+    "vintage NASA poster",
+    "cyberpunk neon",
+    "art deco",
+    "ink and line art"
+  ],
+  "draws": [
+    {
+      "draw": 1,
+      "seed_material": "Another Earth",
+      "seed": 1554166840,
+      "index": 2,
+      "style": "blueprint",
+      "used": true,
+      "reason": "First and only draw for this book, taken from the fixed fourteen-item house pool with the book's own title as seed material. The draw landed on blueprint, a flat 2D style, and was used."
+    }
+  ],
+  "plate": {
+    "style_interpretation": "Blueprint: a deep Prussian ground, a ruling grid in two weights, white drafting ink, one amber line for the thing being argued, cyan for the second system and the beam, a drawing frame with scale ticks on both long sides. Flat 2D, orthogonal projection, no shading of any solid.",
+    "draw_order": [
+      "Prussian ground",
+      "ruling grid, minor and major",
+      "the Sun and the Earth's orbit, the second star and its planet",
+      "the crossing as a dashed amber arc with progress marks",
+      "dimension lines and the distance scale",
+      "reference crosshair",
+      "drawing frame with scale ticks",
+      "baked legibility scrim"
+    ],
+    "front": "System chart: the Sun and the Earth's orbit at the left, a second star and its planet at the right, the crossing between them in amber, a distance scale under the chart.",
+    "back": "Sail elevation: the beam arriving from the left, the sail square under it in lattice with a centreline and payload, dimensions across and down, a foot-rule beneath.",
+    "flat_2d_compliance": "No spine, no binding, no page edges, no perspective tilt, no 3D object. The plate is a flat field at 300 DPI, full bleed, with no white border and no watermark or service identifier in any corner.",
+    "aspect": "2:3 portrait"
+  },
+  "redraws": []
+}
