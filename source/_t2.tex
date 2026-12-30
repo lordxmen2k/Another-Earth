@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec,xcolor,graphicx,tikz}
+\pagestyle{empty}
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/plate_back.jpg}};
+  \AtPageLowerLeft{\begin{tikzpicture}[x=1in,y=1in,overlay]
+    \fill[black,opacity=0.7] (0,8.4) rectangle (6,9);
+  \end{tikzpicture}}
+  \AtPageLowerLeft{\begin{tikzpicture}[x=1in,y=1in,overlay]
+    \fill[black,opacity=0.7] (0,0) rectangle (6,1.4);
+  \end{tikzpicture}}
+\end{tikzpicture}
+\null
+\end{document}

@@ -28,15 +28,15 @@
 % =====================================================================
 % Palette — a dark instrument panel: ink ground, phosphor accent,
 % amber reserved for warnings and caveats.
-\definecolor{dbg}{HTML}{0C1016}        % page background
-\definecolor{panel}{HTML}{151D27}      % card / table tint
-\definecolor{paneledge}{HTML}{27333F}  % card border, hairlines
-\definecolor{accent}{HTML}{8FD6C0}     % the single accent
-\definecolor{accentdim}{HTML}{4C7D70}  % accent at low emphasis
-\definecolor{txt}{HTML}{E6EBEF}        % body text
-\definecolor{txtdim}{HTML}{8B9BA7}     % secondary text, captions, folios
-\definecolor{gridline}{HTML}{1A222C}   % background grid
-\definecolor{amber}{HTML}{E0A458}      % used only for the one accent note
+\definecolor{dbg}{HTML}{0C1216}        % page background, deep ink blue
+\definecolor{panel}{HTML}{161F22}      % card / table tint
+\definecolor{paneledge}{HTML}{2B3638}  % card border, hairlines
+\definecolor{accent}{HTML}{DFA75E}     % the single accent: low sun gold
+\definecolor{accentdim}{HTML}{7C5D34}  % accent at low emphasis
+\definecolor{txt}{HTML}{EFE8DC}        % body text, cream
+\definecolor{txtdim}{HTML}{A9A196}     % secondary text, captions, folios
+\definecolor{gridline}{HTML}{1A2226}   % background grid
+\definecolor{amber}{HTML}{EDC07A}      % used only for the one accent note
 
 % Type scale (points) — sizes follow the design system, not habit
 \newcommand{\szDisplay}{30}    % cover title
@@ -252,9 +252,59 @@
           \draw[color=gridline,line width=0.3pt] (\xx,0) -- (\xx,9);}
       \end{tikzpicture}}}}
 
+% ---- Part plates -------------------------------------------------------
+% Each part opens on a full-bleed photograph.  \partimage is set in the
+% chapter file immediately before \part.  The plate is scaled to the full
+% height of the page and centred, so the page crops it at the sides rather
+% than stretching it; the scrim is vector bands anchored to the page, drawn
+% over the photograph and under the title, so the photograph is never
+% re-drawn or baked into.
+\newcommand{\partimage}{}
+% \par may not be written literally inside a titlesec argument, so the
+% paragraph is ended through a helper of its own.
+\newcommand{\partendpar}{\par}
+\newcommand{\partplate}{%
+  \ifx\partimage\empty \gridlayer
+  \else
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=center,inner sep=0] at (current page.center)
+        {\includegraphics[height=\paperheight]{\partimage}};
+      \begingroup
+      \foreach \i in {0,...,60}{%
+        \pgfmathsetmacro{\t}{\i/60}%
+        \pgfmathsetmacro{\a}{0.95*(1-\t)^1.4}%
+        \pgfmathsetmacro{\ya}{9-3.4*(\t+(1/60))}%
+        \pgfmathsetmacro{\yb}{9-3.4*\t}%
+        \fill[black,opacity=\a]
+          ([yshift=\ya in]current page.south west) rectangle
+          ([yshift=\yb in,xshift=6in]current page.south west);}%
+      \endgroup
+    \end{tikzpicture}%
+    \partendpar
+  \fi}
+
+% ---- Mounted plates ----------------------------------------------------
+% A plate is a photograph on its own leaf with a numbered caption, the way
+% an atlas prints one.  #1 is a height (0pt = set to the measure).
+\newcommand{\platepage}[4]{%
+  \clearpage\thispagestyle{empty}%
+  \vspace*{0.55in}%
+  {\centering
+    \ifdim #1>0pt
+      \includegraphics[height=#1,keepaspectratio]{#2}\par
+    \else
+      \includegraphics[width=\textwidth]{#2}\par
+    \fi}%
+  \vspace{11pt}%
+  \noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{7pt}%
+  \noindent{\ttfamily\fontsize{8}{10}\selectfont\color{accent}\MakeUppercase{#3}}\par
+  \vspace{4pt}%
+  \noindent{\small\color{txtdim}#4\par}%
+  \vfill\clearpage}
+
 % ---- Headings -----------------------------------------------------------
 \titleformat{\part}[display]
-  {\normalfont\sffamily\bfseries\raggedright\color{txt}\vspace*{1.15in}\gridlayer\thispagestyle{opener}}
+  {\normalfont\sffamily\bfseries\raggedright\color{txt}\vspace*{1.05in}\partplate\thispagestyle{opener}}
   {\ttfamily\fontsize{9.5}{11}\selectfont\color{accent}\MakeUppercase{Part \thepart}}
   {9pt}{\fontsize{\szTitle}{20}\selectfont\color{txt}}
   [\vspace{14pt}\textcolor{accent}{\rule{\textwidth}{1.6pt}}]

@@ -1,9 +1,9 @@
 % =====================================================================
 %  Front cover — Another Earth
 %  Typeset standalone at the 6 x 9 in trim, full bleed.
-%  Vertical positions are measured in inches from the foot of the page.
-%  The plate beneath is a blueprint: the Sun and the Earth's orbit at the
-%  left, a second star at the right, the crossing in amber between them.
+%  The plate is a photograph: a wild coast at the last light, a luminous
+%  arc rising from the sunset to a bright star, and a small sail on it.
+%  The legibility scrim is vector shading over the plate, not baked in.
 % =====================================================================
 \documentclass{article}
 \usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
@@ -27,54 +27,75 @@
   UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
   Ligatures={TeX}]{DejaVu Sans Mono}
 
-\definecolor{ground}{HTML}{0C2135}
-
 % ---- Standing identity, shared with the book and the back cover --------
 \input{identity.tex}
-\definecolor{ink}{HTML}{EAF2F8}
-\definecolor{inkdim}{HTML}{A8C0D4}
-\definecolor{accent}{HTML}{E0A458}
+\definecolor{ink}{HTML}{F3ECDE}
+\definecolor{inkdim}{HTML}{D8CCB8}
+\definecolor{accent}{HTML}{E8B072}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
+% Vertical scrims, anchored to the page so the bands cannot drift.
+\newcommand{\scrimtop}[2]{% #1 depth in inches, #2 strength at the top
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^1.6}%
+    \pgfmathsetmacro{\ya}{9-(#1)*(\t+(1/60))}%
+    \pgfmathsetmacro{\yb}{9-(#1)*\t}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+\newcommand{\scrimbottom}[2]{%
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^0.55}%
+    \pgfmathsetmacro{\ya}{(#1)*\t}%
+    \pgfmathsetmacro{\yb}{(#1)*(\t+(1/60))}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+
 \begin{document}
 \begin{tikzpicture}[remember picture,overlay]
   % ---- the plate, full bleed ---------------------------------------------
-  \node[anchor=south west,inner sep=0] at (current page.south west)
-    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.png}};
+  \node[anchor=center,inner sep=0] at (current page.center)
+    {\includegraphics[height=\paperheight]{../figures/plate_front.jpg}};
+
+  % ---- the scrims ---------------------------------------------------------
+  \scrimtop{2.35}{0.88}
+  \scrimbottom{4.65}{0.94}
 
   % ---- the eyebrow ---------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=accent,text width=4.6in,align=left] at ([xshift=0.62in,yshift=8.62in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=accent,text width=4.6in,align=left] at ([xshift=0.62in,yshift=8.66in]current page.south west)
     {\fontsize{7.4}{8.8}\selectfont\sffamily
-     \addfontfeatures{LetterSpace=22}\MakeUppercase{The long-term case for leaving}};
+     \addfontfeatures{LetterSpace=17}\MakeUppercase{A roadmap to the stars}};
 
   % ---- the title -----------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=8.10in]current page.south west)
-    {\fontsize{30}{33}\selectfont\sffamily\bfseries ANOTHER EARTH};
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=8.16in]current page.south west)
+    {\fontsize{31}{34}\selectfont\sffamily\bfseries ANOTHER EARTH};
 
-  \fill[accent] ([xshift=0.62in,yshift=7.92in]current page.south west)
-         rectangle ([xshift=2.60in,yshift=7.935in]current page.south west);
+  \fill[accent] ([xshift=0.62in,yshift=7.98in]current page.south west)
+         rectangle ([xshift=2.60in,yshift=7.995in]current page.south west);
 
   % ---- the promise ----------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=ink,text width=4.10in,align=left] at ([xshift=0.62in,yshift=7.34in]current page.south west)
-    {\fontsize{11.4}{14.6}\selectfont\sffamily
+  \node[anchor=south west,inner sep=0,text=ink,text width=3.18in,align=left] at ([xshift=0.62in,yshift=7.38in]current page.south west)
+    {\fontsize{11.4}{14.8}\selectfont\sffamily
      Why interstellar travel is the only path to human survival.};
 
-  % ---- the date line --------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=6.88in]current page.south west)
-    {\fontsize{6.8}{8.6}\selectfont\ttfamily\addfontfeatures{LetterSpace=8}
-     FACTS CURRENT AS OF 30 DECEMBER 2026 / DOI 10.5281/zenodo.25803204};
-
   % ---- credits --------------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=ink,text width=4.6in,align=left] at ([xshift=0.62in,yshift=3.20in]current page.south west)
-    {\fontsize{12.4}{14.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+  \node[anchor=south west,inner sep=0,text=ink,text width=4.6in,align=left] at ([xshift=0.62in,yshift=3.16in]current page.south west)
+    {\fontsize{12.6}{14.6}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
 
-  \fill[accent] ([xshift=0.62in,yshift=2.98in]current page.south west)
-         rectangle ([xshift=1.20in,yshift=2.995in]current page.south west);
+  \fill[accent] ([xshift=0.62in,yshift=2.94in]current page.south west)
+         rectangle ([xshift=1.24in,yshift=2.955in]current page.south west);
 
-  \node[anchor=south west,inner sep=0,text=inkdim,text width=3.9in,align=left] at ([xshift=0.62in,yshift=2.28in]current page.south west)
-    {\fontsize{8.4}{11.6}\selectfont\sffamily
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=3.9in,align=left] at ([xshift=0.62in,yshift=2.20in]current page.south west)
+    {\fontsize{8.4}{11.8}\selectfont\sffamily
      \bookImprint\\
      \bookEdition\\
      Licensed under the \bookLicense\\

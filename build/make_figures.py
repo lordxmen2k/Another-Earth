@@ -26,14 +26,14 @@ HERE = pathlib.Path(__file__).resolve().parent
 FIG = HERE.parent / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
-BG = "#0C1016"
-PANEL = "#151D27"
-EDGE = "#27333F"
-ACCENT = "#8FD6C0"
-ACCENTDIM = "#4C7D70"
-AMBER = "#E0A458"
-TXT = "#E6EBEF"
-TXTDIM = "#8B9BA7"
+BG = "#0C1216"
+PANEL = "#161F22"
+EDGE = "#2B3638"
+ACCENT = "#DFA75E"
+ACCENTDIM = "#7C5D34"
+AMBER = "#EDC07A"
+TXT = "#EFE8DC"
+TXTDIM = "#A9A196"
 
 plt.rcParams.update({
     "figure.facecolor": BG,

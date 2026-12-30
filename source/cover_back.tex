@@ -1,7 +1,8 @@
 % =====================================================================
 %  Back cover — Another Earth
 %  Typeset standalone at the 6 x 9 in trim, full bleed.
-%  Vertical positions are measured in inches from the foot of the page.
+%  The plate is a night lake under wheeling star trails, with a beam from
+%  the far shore: the watching, and the leaving, in one frame.
 % =====================================================================
 \documentclass{article}
 \usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
@@ -25,59 +26,89 @@
   UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
   Ligatures={TeX}]{DejaVu Sans Mono}
 
-\definecolor{ground}{HTML}{0C2135}
-
 % ---- Standing identity, shared with the book and the front cover --------
 \input{identity.tex}
-\definecolor{ink}{HTML}{EAF2F8}
-\definecolor{inkdim}{HTML}{A8C0D4}
-\definecolor{accent}{HTML}{E0A458}
+\definecolor{ink}{HTML}{F3ECDE}
+\definecolor{inkdim}{HTML}{CBBFAB}
+\definecolor{accent}{HTML}{E8B072}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
+\newcommand{\scrimtop}[2]{% #1 depth in inches, #2 strength at the top
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^1.6}%
+    \pgfmathsetmacro{\ya}{9-(#1)*(\t+(1/60))}%
+    \pgfmathsetmacro{\yb}{9-(#1)*\t}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+\newcommand{\scrimbottom}[2]{%
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^0.55}%
+    \pgfmathsetmacro{\ya}{(#1)*\t}%
+    \pgfmathsetmacro{\yb}{(#1)*(\t+(1/60))}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+
 \begin{document}
 \begin{tikzpicture}[remember picture,overlay]
   % ---- the plate, full bleed ---------------------------------------------
-  \node[anchor=south west,inner sep=0] at (current page.south west)
-    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.png}};
+  \node[anchor=center,inner sep=0] at (current page.center)
+    {\includegraphics[height=\paperheight]{../figures/plate_back.jpg}};
+
+  % ---- scrims -------------------------------------------------------------
+  \scrimtop{1.95}{0.86}
+  \scrimbottom{1.55}{0.80}
 
   % ---- breadcrumb ----------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.90in,yshift=8.64in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.86in,yshift=8.64in]current page.south west)
     {\fontsize{7.4}{8.8}\selectfont\sffamily
-     \addfontfeatures{LetterSpace=22}ANOTHER EARTH};
+     \addfontfeatures{LetterSpace=17}ANOTHER EARTH};
 
-  \fill[accent] ([xshift=0.90in,yshift=8.44in]current page.south west)
-         rectangle ([xshift=2.88in,yshift=8.465in]current page.south west);
+  \fill[accent] ([xshift=0.86in,yshift=8.44in]current page.south west)
+         rectangle ([xshift=2.84in,yshift=8.465in]current page.south west);
+
+  % ---- the caption card ----------------------------------------------------
+  \fill[black,opacity=0.76] ([xshift=0.62in,yshift=1.42in]current page.south west)
+        rectangle ([xshift=5.38in,yshift=4.24in]current page.south west);
+  \draw[accent,opacity=0.75,line width=0.5pt]
+        ([xshift=0.62in,yshift=4.24in]current page.south west) --
+        ([xshift=5.38in,yshift=4.24in]current page.south west);
 
   % ---- the blurb -----------------------------------------------------------
   \node[anchor=north west,inner sep=0,text=ink,align=justify,
-        text width=4.32in] at ([xshift=0.90in,yshift=8.22in]current page.south west)
-    {\fontsize{9.0}{12.4}\selectfont\sffamily
-     The Sun is brightening as it ages. Independent lines of published work put the
-     end of a habitable climate, and of the oxygenated air, between one and two
-     billion years from now. This book takes that date seriously and asks what it
-     obliges us to do.
+        text width=4.22in] at ([xshift=0.89in,yshift=4.06in]current page.south west)
+    {\fontsize{8.5}{11.7}\selectfont\sffamily
+     The Sun is brightening as it ages. Published work puts the end of a habitable
+     climate, and of the oxygenated air, between one and two billion years from now.
+     This book takes that date seriously and treats it as a departure date.
 
-     It puts the alternatives on one scale. A sunshade, a moved Earth, an orbit
-     shifted outward, the safeguards of the 2026 concept papers: each is measured by
-     how long it must be maintained, and each is bounded either by the Sun or by the
-     persistence of the institution that keeps it. Then it argues the harder case,
-     that a crossing to another star is the only path that needs neither.
+     It is drawn like an old atlas: a chart of a road, every figure shown with its
+     arithmetic. A sunshade, a moved Earth, a shifted orbit, the safeguards of 2026, a
+     stellar engine: each is measured by how long it must be kept, and each is bounded
+     by the Sun or by the institution that keeps it. Only a crossing to another star
+     needs neither.
 
-     The numbers are worked in public: 4.24 light-years, 0.085 of the speed of
-     light, ninety megawatt-hours per gram of payload, a sail a million square
-     kilometres on a side. The sceptics are quoted in their own terms, and answered
-     where the book thinks they are answering a different question.};
+     4.24 light-years; 0.085 of the speed of light; 90 megawatt-hours per gram; a
+     sunshade of 1.28 million square kilometres. A gift for the generations who will
+     get us there.};
 
   % ---- credits --------------------------------------------------------------
-  \fill[accent] ([xshift=0.90in,yshift=1.20in]current page.south west)
-         rectangle ([xshift=1.48in,yshift=1.225in]current page.south west);
+  \fill[accent] ([xshift=0.86in,yshift=1.14in]current page.south west)
+         rectangle ([xshift=1.44in,yshift=1.165in]current page.south west);
 
-  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.90in,yshift=0.86in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.86in,yshift=0.80in]current page.south west)
     {\fontsize{11.6}{13.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
 
-  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.90in,yshift=0.42in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.86in,yshift=0.36in]current page.south west)
     {\fontsize{8.2}{11.0}\selectfont\sffamily
      \bookImprint\enspace\textperiodcentered\enspace \bookEdition\\
      \bookLicense\enspace\textperiodcentered\enspace DOI \bookDOI};
